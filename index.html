@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+
+<html>
+
+<head>
+
+<meta charset="UTF-8">
+
+<title>For Shubh 💗</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display&display=swap" rel="stylesheet">
+
+<style>
+
+html{
+
+scroll-bVibesehavior:smooth;
+
+}
+
+body{
+
+margin:0;
+
+font-family:'Playfair Display',serif;
+
+background:radial-gradient(circle at top,#1b3a4b,#0f2027);
+
+color:white;
+
+overflow:hidden;
+
+}
+
+section{
+
+width:100vw;
+
+height:100vh;
+
+display:none;
+
+padding:30px;
+
+box-sizing:border-box;
+
+text-align:center;
+
+overflow-y:auto;
+
+animation:fadeIn 1.2s ease;
+
+}
+
+section::-webkit-scrollbar{
+
+width:6px;
+
+}
+
+section::-webkit-scrollbar-thumb{
+
+background:rgba(255,182,193,0.6);
+
+border-radius:10px;
+
+}
+
+section.active{
+
+display:flex;
+
+flex-direction:column;
+
+justify-content:center;
+
+align-items:center;
+
+}
+
+@keyframes fadeIn{
+
+from{opacity:0;transform:translateY(25px)}
+
+to{opacity:1;transform:translateY(0)}
+
+}
+
+h1{
+
+font-family:'Great Vibes',cursive;
+
+font-size:3.4em;
+
+margin-bottom:18px;
+
+animation:glow 3s infinite alternate;
+
+}
+
+@keyframes glow{
+
+from{text-shadow:0 0 10px rgba(255,182,193,.6)}
+
+to{text-shadow:0 0 22px rgba(255,105,180,.9)}
+
+}
+
+.text{
+
+max-width:860px;
+
+font-size:1.12em;
+
+line-height:1.75;
+
+letter-spacing:.2px;
+
+}
+
+button{
+
+margin-top:26px;
+
+padding:13px 38px;
+
+border:none;
+
+border-radius:50px;
+
+background:linear-gradient(45deg,#ffb6c1,#ff8fab);
+
+font-size:1em;
+
+cursor:pointer;
+
+opacity:0;
+
+pointer-events:none;
+
+transition:.7s ease;
+
+box-shadow:0 8px 22px rgba(255,182,193,.35);
+
+}
+
+button.show{
+
+opacity:1;
+
+pointer-events:auto;
+
+}
+
+button:active{
+
+transform:scale(.96);
+
+}
+
+.indicator{
+
+position:fixed;
+
+bottom:14px;
+
+right:20px;
+
+font-size:0.9em;
+
+opacity:0.7;
+
+}
+
+.photos{
+
+display:grid;
+
+grid-template-columns:repeat(auto-fit,minmax(160px,1fr));
+
+gap:18px;
+
+max-width:900px;
+
+margin-top:10px;
+
+}
+
+.photos img{
+
+width:100%;
+
+border-radius:22px;
+
+box-shadow:0 12px 30px rgba(0,0,0,0.45);
+
+animation:zoom 7s infinite alternate;
+
+}
+
+@keyframes zoom{
+
+from{transform:scale(1)}
+
+to{transform:scale(1.06)}
+
+}
+
+.glow{
+
+font-family:'Great Vibes',cursive;
+
+font-size:3.1em;
+
+margin-top:32px;
+
+color:#ffd1dc;
+
+text-shadow:0 0 18px rgba(255,182,193,.8);
+
+}
+
+.heart,.sparkle{
+
+position:fixed;
+
+bottom:-20px;
+
+opacity:0.25;
+
+animation:float linear infinite;
+
+pointer-events:none;
+
+}
+
+.heart{font-size:16px;animation-duration:16s}
+
+.sparkle{font-size:11px;animation-duration:14s}
+
+@keyframes float{
+
+0%{transform:translateY(0);opacity:0}
+
+100%{transform:translateY(-115vh);opacity:.6}
+
+}
+
+audio{display:none}
+
+</style>
+
+</head>
+
+<body>
+
+<audio autoplay loop>
+
+<source src="https://cdn.pixabay.com/download/audio/2022/03/15/audio_8dca41d0f2.mp3">
+
+</audio>
+
+<!-- PAGE 1 -->
+
+<section class="active" id="p1">
+
+<h1>Happyyyyyy New Year Shubhyyyyy babyyyy 💗</h1>
+
+<div class="text">A little surprise made just for you</div>
+
+<button class="show" onclick="go(1)">Begin 💌</button>
+
+</section>
+
+<!-- PAGE 2 -->
+
+<section id="p2">
+
+<div class="text" id="t1"></div>
+
+<button id="b2" onclick="go(2)">do you wanna go forward 💖</button>
+
+</section>
+
+<!-- PAGE 3 -->
+
+<section id="p3">
+
+<div class="text" id="t2"></div>
+
+<button id="b3" onclick="go(3)">Memories 📸</button>
+
+</section>
+
+<!-- PAGE 4 -->
+
+<section id="p4">
+
+<h1>awwwww my safe place 💞</h1>
+
+<div class="photos">
+
+<img src="photo1.jpg">
+
+<img src="photo2.jpg">
+
+<img src="photo3.jpg">
+
+<img src="photo4.jpg">
+
+</div>
+
+<div class="glow">Forever Yours and your myy chotuu baby <br>Parikrama 🤭</div>
+
+</section>
+
+<div class="indicator" id="indicator">1 / 4</div>
+
+<script>
+
+let current=1;
+
+const total=4;
+
+const msg1=`Happy New Year myyyy shubyyyyyyy 🥹🎀
+
+As this year ends I keep thinking about our 2025 and my heart feels so full Every laugh we shared every late night talk every silly fight and every hug made this year so special for me 2025 gave me you and that is the most beautiful gift of my life🥹🌺🤗
+
+This year taught me what real love feels like With you I felt safe understood cared for and deeply loved You were my comfort on hard days and my biggest happiness on good days Every memory of 2025 has your name written on it 💋😭😭😭😭💋 
+
+I want the coming year to hold us even closer More memories more dreams more love more us No matter what changes one thing will always stay the same My love for you 🫂🫂🥹🌸🎀 
+
+Thank you for being my person my home my everything Here is to a new year with you by my side and my heart in your hands I love you more than words can ever say 💗🎀✨`;
+
+const msg2=`Happy New Year my loveeeeeeeeeeeeeee 💗🎀🌺🎉🎉🎉🎉💋💋💋🎀💕🌺🥰
+Sach me aapne mujhe iss saal bahut pyaar se samjhaaaa Jab me chup hoti thi aap bina bole samajh jaate theeee Jab me thak jaati thi aap meri strength ban jaate theeee Aapne mujhe sirf pyaar nahi kiya balki care di comfort diya aur har haal me mera saath diyaaaaa  🥹🥹🤌🏻
+
+Meri har overthinking ko aapne shanti me badal diyaaaa Mere har dar ko aapne apni baahon me chhupa liyaaaa Aapne mujhe feel karaya ki me important hun ki me enough hun ki me sirf aapki hunnnn  🤗🤗😚
+
+2025 meri life ka sabse special saal isliye bana kyunki aap usme theeee Har yaad har moment har feeling aapse judi hui haiiiii Aap mere liye sirf boyfriend nahi ho aap mera ghar ho meri safe place hoooo  😭🫂🫂🫂🫂🫂🫂
+
+Aane wale saal me bas itna chahti hunnnn Aapka haath mere haath me hoooo Aapka pyaar mere dil me hooooo Aur hum dono ese hi ek dusre ko samajhte raheinnnn pyaar karte raheinnnn🪻🌸🌸🫂🫂🌺🥰🥰🥰  
+
+Thank you mujhe itna pyaar dene ke liyeeeee Thank you mujhe me hi rehne dene ke liyeeeee I loveeeeeeeeeeeeeeeeeeeee youuuuuuuuuuuuuuuu 🫂🫂🫂🫂🫂✨`;
+
+function typeText(text,target,button){
+
+let i=0;
+
+target.innerHTML="";
+
+button.classList.remove("show");
+
+(function typing(){
+
+if(i<text.length){
+
+target.innerHTML+=text[i]==="\n"?"<br><br>":text[i];
+
+i++;
+
+setTimeout(typing,65);
+
+}else{
+
+button.classList.add("show");
+
+}
+
+})();
+
+}
+
+function go(n){
+
+document.getElementById("p"+n).classList.remove("active");
+
+current=n+1;
+
+document.getElementById("p"+current).classList.add("active");
+
+document.getElementById("indicator").innerText=current+" / "+total;
+
+if(n===1) typeText(msg1,t1,b2);
+
+if(n===2) typeText(msg2,t2,b3);
+
+}
+
+let startX=0;
+
+document.addEventListener("touchstart",e=>startX=e.touches[0].clientX);
+
+document.addEventListener("touchend",e=>{
+
+let endX=e.changedTouches[0].clientX;
+
+if(startX-endX>60 && current<4) go(current);
+
+});
+
+for(let i=0;i<5;i++){
+
+let h=document.createElement("div");
+
+h.className="heart";
+
+h.innerHTML="💗";
+
+h.style.left=Math.random()*100+"vw";
+
+document.body.appendChild(h);
+
+}
+
+for(let i=0;i<5;i++){
+
+let s=document.createElement("div");
+
+s.className="sparkle";
+
+s.innerHTML="✨";
+
+s.style.left=Math.random()*100+"vw";
+
+document.body.appendChild(s);
+
+}
+
+</script>
+
+</body>
+
+</html>
